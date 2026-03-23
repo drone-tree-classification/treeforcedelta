@@ -128,7 +128,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                
                if($index == 0)
                {
-                   echo "<p>No upcomming events scheduled.</p>";
+                   echo "<p>No upcoming events scheduled.</p>";
                }
                
                echo "<h2>Past and Current Events</h2>\n";
@@ -152,6 +152,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                    print "        <td style='width:150px;border:1px solid black;'>" . $result2[$index]['end_time'] . "</td>\n";
                    print "        <td style='width:150px;border:1px solid black;'>" . $result2[$index]['code'] . "</td>\n";
                    print "        <td style='width:150px;border:1px solid black;'><form method=\"POST\" action=\"view-event.php\"><input type=\"hidden\" name=\"username\" value=\"" . $username . "\" required /><input type=\"hidden\" name=\"password\" value=\"" . $password . "\" required /><input type=\"hidden\" name=\"eventid\" value=\"" . $result2[$index]['id'] . "\" /><button type=\"submit\">View Image List</button></form></td>\n";
+                   print "        <td style='width:150px;border:1px solid black;'><form method=\"POST\" action=\"delete-event.php\"><input type=\"hidden\" name=\"username\" value=\"" . $username . "\" required /><input type=\"hidden\" name=\"password\" value=\"" . $password . "\" required /><input type=\"hidden\" name=\"eventname\" value=\"" . $result2[$index]['id'] . "\" /><button type=\"submit\">Delete This Event</button></form></td>\n";
                    print "    </tr>\n";
                    $index = $index + 1;
                }
