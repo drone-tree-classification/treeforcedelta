@@ -83,7 +83,7 @@ if [ -z ${dbname} ]; then
 fi
 
 # Check to see if user already exists 
-USER_EXISTS=$(printf "SELECT * FROM ${dbname}.admins WHERE username = \"${USERNAME}\";\n" | mysql --user=${dbusername} --password=${dbpassword}| wc -l)
+USER_EXISTS=$(printf "SELECT * FROM ${dbname}.admins WHERE username = \"${USERNAME}\";\n" | mysql -h db --skip-ssl --user=${dbusername} --password=${dbpassword}| wc -l)
 if [ $USER_EXISTS -gt 0 ]; then
     # Exit setup 
     if [ ${FORCE} -eq 0 ]; then
@@ -92,11 +92,11 @@ if [ $USER_EXISTS -gt 0 ]; then
         exit 1
     fi
     # Delete user
-    printf "DELETE FROM ${dbname}.admins WHERE username = \"${USERNAME}\";\n" | mysql --user=${dbusername} --password=${dbpassword}
+    printf "DELETE FROM ${dbname}.admins WHERE username = \"${USERNAME}\";\n" | mysql -h db --skip-ssl --user=${dbusername} --password=${dbpassword}
 fi 
 
 # Create the new user 
-printf "INSERT INTO ${dbname}.admins SET username = \"${USERNAME}\", passwordhash = \"${PASSWORDHASH}\";\n" | mysql --user=${dbusername} --password=${dbpassword}
+printf "INSERT INTO ${dbname}.admins SET username = \"${USERNAME}\", passwordhash = \"${PASSWORDHASH}\";\n" | mysql -h db --skip-ssl --user=${dbusername} --password=${dbpassword}
 
 printf "User \"%s\" created with password: \"%s\"\n" ${USERNAME} ${PASSWORD} 
 

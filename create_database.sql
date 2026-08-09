@@ -1,8 +1,5 @@
--- Create Database
-CREATE DATABASE IF NOT EXISTS :database;
-
 -- Use the database
-USE :database;
+USE treeforcedelta_db;
 
 -- Create Users Table
 CREATE TABLE IF NOT EXISTS admins (

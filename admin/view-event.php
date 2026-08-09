@@ -17,14 +17,14 @@ class TableRows extends RecursiveIteratorIterator {
     parent::__construct($it, self::LEAVES_ONLY);
   }
 
-  function current() {
+  function current():mixed {
     return "" . parent::current(). "";
   }
 
-  function beginChildren() {
+  function beginChildren():void {
   }
 
-  function endChildren() {
+  function endChildren():void {
   }
 }
 
@@ -35,7 +35,7 @@ class TableRowsEvents extends RecursiveIteratorIterator {
     parent::__construct($it, self::LEAVES_ONLY);
   }
   
-  function current() {
+  function current():mixed {
     if (parent::current() != $lastValue){
       return "        <td style='width:150px;border:1px solid black;'>" . parent::current(). "</td>\n";
     }
@@ -46,11 +46,11 @@ class TableRowsEvents extends RecursiveIteratorIterator {
     $lastValue = parent::current();
   }
 
-  function beginChildren() {
+  function beginChildren():void {
     echo "    <tr>\n";
   }
 
-  function endChildren() {
+  function endChildren():void {
     echo "    </tr>" . "\n";
   }
 }
@@ -58,10 +58,10 @@ class TableRowsEvents extends RecursiveIteratorIterator {
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Check if the name and email fields are set
     if (isset($_POST['username']) && isset($_POST['password'])) {
-        // Sanitize the data to prevent XSS attacks
-        $username = filter_input(INPUT_POST, 'username', FILTER_SANITIZE_STRING);
-        $password = filter_input(INPUT_POST, 'password', FILTER_SANITIZE_STRING);
-        $eventid = filter_input(INPUT_POST, 'eventid', FILTER_SANITIZE_STRING);
+	    // Sanitize the data to prevent XSS attacks
+	$username = htmlspecialchars($_POST['username'] ?? '', ENT_QUOTES, 'UTF-8');
+        $password = $_POST['password'] ?? '';
+	$eventid = htmlspecialchars($_POST['eventid'] ?? '', ENT_QUOTES, 'UTF-8');
         try
         {
             $conn = new PDO(

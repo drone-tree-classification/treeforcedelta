@@ -16,14 +16,14 @@ class TableRows extends RecursiveIteratorIterator {
     parent::__construct($it, self::LEAVES_ONLY);
   }
 
-  function current() {
+  function current():mixed {
     return "" . parent::current(). "";
   }
 
-  function beginChildren() {
+  function beginChildren():void {
   }
 
-  function endChildren() {
+  function endChildren():void {
   }
 }
 
@@ -31,10 +31,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Check if the name and email fields are set
     if (isset($_POST['username']) && isset($_POST['password'])) {
         // Sanitize the data to prevent XSS attacks
-        $username = filter_input(INPUT_POST, 'username', FILTER_SANITIZE_STRING);
-        $password = filter_input(INPUT_POST, 'password', FILTER_SANITIZE_STRING);
-        $newpassword1 = filter_input(INPUT_POST, 'newpassword1', FILTER_SANITIZE_STRING);
-        $newpassword2 = filter_input(INPUT_POST, 'newpassword2', FILTER_SANITIZE_STRING);
+	$username = htmlspecialchars($_POST['username'] ?? '', ENT_QUOTES, 'UTF-8');
+        $password = $_POST['password'] ?? '';
+	$newpassword1 = $_POST['newpassword1'] ?? '';
+	$newpassword2 = $_POST['newpassword2'] ?? '';
+
         try
         {
             $conn = new PDO(

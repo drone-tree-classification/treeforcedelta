@@ -18,27 +18,28 @@ class TableRows extends RecursiveIteratorIterator {
     parent::__construct($it, self::LEAVES_ONLY);
   }
 
-  function current() {
+  function current():mixed {
     return "" . parent::current(). "";
   }
 
-  function beginChildren() {
+  function beginChildren():void {
   }
 
-  function endChildren() {
+  function endChildren():void {
   }
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Check if the name and email fields are set
     if (isset($_POST['username']) && isset($_POST['password'])) {
-        // Sanitize the data to prevent XSS attacks
-        $username = filter_input(INPUT_POST, 'username', FILTER_SANITIZE_STRING);
-        $password = filter_input(INPUT_POST, 'password', FILTER_SANITIZE_STRING);
-        $eventname = filter_input(INPUT_POST, 'eventname', FILTER_SANITIZE_STRING);
-        $eventdate = filter_input(INPUT_POST, 'date', FILTER_SANITIZE_STRING);
-        $eventtime = filter_input(INPUT_POST, 'time', FILTER_SANITIZE_STRING);
-        $eventduration = filter_input(INPUT_POST, 'duration', FILTER_SANITIZE_STRING);
+	    // Sanitize the data to prevent XSS attacks
+	$username = htmlspecialchars($_POST['username'] ?? '', ENT_QUOTES, 'UTF-8');
+	$password = $_POST['password'] ?? '';
+
+	$eventname = htmlspecialchars($_POST['eventname'] ?? '', ENT_QUOTES, 'UTF-8');
+	$eventdate = htmlspecialchars($_POST['date'] ?? '', ENT_QUOTES, 'UTF-8');
+	$eventtime = htmlspecialchars($_POST['time'] ?? '', ENT_QUOTES, 'UTF-8');
+	$eventduration = htmlspecialchars($_POST['duration'] ?? '', ENT_QUOTES, 'UTF-8');
         try
         {
             $conn = new PDO(
